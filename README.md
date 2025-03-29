@@ -3,14 +3,19 @@
 
 ## **快速配置命令：**
 
-```
+
 1、代理clone代码
+```
 git clone --recurse-submodules https://bgithub.xyz/MM-X/sunnypilot-pc.git -b master-new-pc-dev
+```
 
 2、替换操作系统为国内源
 备份原始源文件
+```
 sudo mv /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list.d/ubuntu.sources.bak
+```
 以下为1条命令，全部一起复制粘贴到终端运行
+```
 sudo cat <<'EOF' > /etc/apt/sources.list.d/ubuntu.sources
 Types: deb
 URIs: http://mirrors.tuna.tsinghua.edu.cn/ubuntu/
@@ -24,17 +29,21 @@ Suites: noble-security
 Components: main restricted universe multiverse
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
 EOF
+```
 
 
 3、python配置
+```
 export UV_Installer_GHE__Base_URL="https://ghfast.top/https://github.com"
 export UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
 export EXTRA_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
 export UV_HTTP_TIMEOUT=600
 export PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
 export PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
+```
 
 4、运行op
+```
 cd sunnypilot-pc
 tools/op.sh setup && tools/op.sh venv 
 tools/op.sh build && apt install pocl-opencl-icd -y 
