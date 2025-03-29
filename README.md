@@ -4,12 +4,12 @@
 ## **快速配置命令：**
 
 
-1、代理clone代码
+### 1、代理clone代码
 ```
 git clone --recurse-submodules https://bgithub.xyz/MM-X/sunnypilot-pc.git -b master-new-pc-dev
 ```
 
-2、替换操作系统为国内源
+### 2、替换操作系统为国内源
 备份原始源文件
 ```
 sudo mv /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list.d/ubuntu.sources.bak
@@ -32,7 +32,7 @@ EOF
 ```
 
 
-3、python配置
+### 3、python配置
 ```
 export UV_Installer_GHE__Base_URL="https://ghfast.top/https://github.com"
 export UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
@@ -42,7 +42,7 @@ export PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
 export PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
 ```
 
-4、运行op
+### 4、运行op
 ```
 cd sunnypilot-pc
 tools/op.sh setup && tools/op.sh venv 
