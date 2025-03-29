@@ -95,7 +95,7 @@ USE_WEBCAM=1 system/manager/manager.py
     export UV_INSTALLER_GHE__Base_URL="https://ghfast.top/https://github.com"
     ```
     
-    - **说明**：指定UV工具使用GitHub代理地址安装UV。
+    - **说明**：指定UV工具使用GitHub代理地址安装。
 
 2.  **更换UV源**：
     
