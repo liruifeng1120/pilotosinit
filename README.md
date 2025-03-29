@@ -167,7 +167,7 @@ echo 'export PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-### 七、安装Openpilot
+### 六、安装Openpilot
 
 参考链接：
 
