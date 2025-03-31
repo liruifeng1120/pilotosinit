@@ -75,8 +75,8 @@ USE_WEBCAM=1 system/manager/manager.py
     sed "s/'/\"/g" |jq -r '.publicGroupList[] | select(.name != "Docker 公益镜像") | .monitorList[]? | .url' |grep -E '^(http|https)://[^/"]+$'
     ```
     
-    1.  **说明**：该命令从status.akams..cn获取GitHub代理服务器列表。确保curl正常工作，且返回有效的URL地址，还可以使用浏览器打开\[https://github.akams.cn/\]查询代理列表。
-    2.  **注意事项**：如果无法解析JSON数据或没有返回结果，可能需要检查网络连接或使用其他方法获取代理列表。
+    **说明**：该命令从status.akams..cn获取GitHub代理服务器列表。确保curl正常工作，且返回有效的URL地址，还可以使用浏览器打开\[https://github.akams.cn/\]查询代理列表。
+    **注意事项**：如果无法解析JSON数据或没有返回结果，可能需要检查网络连接或使用其他方法获取代理列表。
 3.  **使用代理克隆仓库**：
     
     ```
@@ -84,8 +84,8 @@ USE_WEBCAM=1 system/manager/manager.py
     git clone --recurse-submodules https://ghfast.top/https://github.com/MM-X/sunnypilot-pc.git -b master-new-pc-dev
     ```
     
-    1.  **说明**：将`https://ghfast.top`替换为实际获取的代理URL，用于加速克隆GitHub仓库。
-    2.  **注意事项**：上述都是免费代理地址稳定性一般，如果无法使用请更换其他代理地址。
+    **说明**：将`https://ghfast.top`替换为实际获取的代理URL，用于加速克隆GitHub仓库。
+    **注意事项**：上述都是免费代理地址稳定性一般，如果无法使用请更换其他代理地址。
 
 ### 二、UV安装和源配置
 
