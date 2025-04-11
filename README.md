@@ -83,10 +83,12 @@ USE_WEBCAM=1 system/manager/manager.py
     - **说明**：将HTTP请求的超时时间设置为600秒，避免因网络延迟导致下载失败。
         
     - **注意事项**：根据实际网络情况，可适当调整超时时间。
-       如果无法安装，可以从百度网盘下载uv-x86-64-unknown-linux-gnu-0.6.14.tar.gz，执行以下命令：
-```
-tar zxvf uv-x86-64-unknown-linux-gnu-0.6.14.tar.gz -C ~
-```
+
+4.  **手动安装**：     
+    如果上述无法安装，可以从百度网盘下载uv-x86-64-unknown-linux-gnu-0.6.14.tar.gz，执行以下命令安装：
+    ```
+    tar zxvf uv-x86-64-unknown-linux-gnu-0.6.14.tar.gz -C ~
+    ```
 
 ### 三、更换APT源
 
