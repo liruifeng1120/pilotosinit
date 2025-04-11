@@ -6,9 +6,11 @@
 
 ### 1、下载原码
 链接: https://pan.baidu.com/s/1nAmXfgMTmYEtvFvFAtmNIw?pwd=dqq8 
+```
 Sunnypilot MM-X分支：sunnypilot-pc_src.tar.gz
 Sunnypilot yysnet分支：sunnypilot_yysnet_src.tar.gz
-Openpilot官方版本：
+Openpilot官方版本：openpilot_src.tar.gz
+```
 
 ### 2、替换操作系统为国内源
 备份原始源文件
