@@ -4,10 +4,9 @@
 ## **快速配置命令：**
 
 
-### 1、代理clone代码
-```
-git clone --recurse-submodules https://bgithub.xyz/MM-X/sunnypilot-pc.git -b master-new-pc-dev
-```
+### 1、下载SP原码
+链接: https://pan.baidu.com/s/1nAmXfgMTmYEtvFvFAtmNIw 提取码: dqq8 
+文件：sunnypilot-pc_src.tar.gz
 
 ### 2、替换操作系统为国内源
 备份原始源文件
@@ -56,38 +55,7 @@ USE_WEBCAM=1 system/manager/manager.py
 
 &nbsp;
 
-### 一、GitHub代理配置
-
-1.  **通过镜像下载代码**
-    
-    * * *
-    
-    ```
-    git clone --recurse-submodules https://bgithub.xyz/commaai/openpilot.git
-    git clone --recurse-submodules https://bgithub.xyz/MM-X/sunnypilot-pc.git -b master-new-pc-dev
-    
-    ```
-    
-2.  **获取代理列表**：（也可以用下面的方法）
-    
-    ```
-    curl -s https://status.akams.cn/status/services | grep -oP '(?<=window\.preloadData = ).*(?=;)' | \
-    sed "s/'/\"/g" |jq -r '.publicGroupList[] | select(.name != "Docker 公益镜像") | .monitorList[]? | .url' |grep -E '^(http|https)://[^/"]+$'
-    ```
-    
-    **说明**：该命令从status.akams..cn获取GitHub代理服务器列表。确保curl正常工作，且返回有效的URL地址，还可以使用浏览器打开\[https://github.akams.cn/\]查询代理列表。
-    **注意事项**：如果无法解析JSON数据或没有返回结果，可能需要检查网络连接或使用其他方法获取代理列表。
-3.  **使用代理克隆仓库**：
-    
-    ```
-    git clone --recurse-submodules https://ghfast.top/https://github.com/commaai/openpilot.git
-    git clone --recurse-submodules https://ghfast.top/https://github.com/MM-X/sunnypilot-pc.git -b master-new-pc-dev
-    ```
-    
-    **说明**：将`https://ghfast.top`替换为实际获取的代理URL，用于加速克隆GitHub仓库。
-    **注意事项**：上述都是免费代理地址稳定性一般，如果无法使用请更换其他代理地址。
-
-### 二、UV安装和源配置
+### 一、UV安装和源配置
 
 1.  **设置UV环境变量**：
     
@@ -96,6 +64,7 @@ USE_WEBCAM=1 system/manager/manager.py
     ```
     
     - **说明**：指定UV工具使用GitHub代理地址安装。
+
 
 2.  **更换UV源**：
     
@@ -114,7 +83,10 @@ USE_WEBCAM=1 system/manager/manager.py
     - **说明**：将HTTP请求的超时时间设置为600秒，避免因网络延迟导致下载失败。
         
     - **注意事项**：根据实际网络情况，可适当调整超时时间。
-        
+       如果无法安装，可以从百度网盘下载uv-x86-64-unknown-linux-gnu-0.6.14.tar.gz，执行以下命令：
+```
+tar zxvf uv-x86-64-unknown-linux-gnu-0.6.14.tar.gz -C ~
+```
 
 ### 三、更换APT源
 
