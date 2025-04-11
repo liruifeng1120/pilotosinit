@@ -4,7 +4,7 @@
 ## **快速配置命令：**
 
 
-### 1、下载SP原码
+### 1、下载Sunnypilot MM-X分支原码
 链接: https://pan.baidu.com/s/1nAmXfgMTmYEtvFvFAtmNIw?pwd=dqq8 
 文件：sunnypilot-pc_src.tar.gz
 
