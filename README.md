@@ -5,7 +5,7 @@
 
 
 ### 1、下载SP原码
-链接: https://pan.baidu.com/s/1nAmXfgMTmYEtvFvFAtmNIw 提取码: dqq8 
+链接: https://pan.baidu.com/s/1nAmXfgMTmYEtvFvFAtmNIw?pwd=dqq8 
 文件：sunnypilot-pc_src.tar.gz
 
 ### 2、替换操作系统为国内源
