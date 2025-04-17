@@ -47,10 +47,14 @@ export PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
 
 ### 4、运行op
 ```
-cd sunnypilot-pc
-tools/op.sh setup && tools/op.sh venv 
-tools/op.sh build && apt install pocl-opencl-icd -y 
-USE_WEBCAM=1 system/manager/manager.py
+# 进入OP目录
+cd openpilot（或sunnypilot、sunnypilot-pc)
+# 安装依赖环境
+tools/op.sh setup
+# 进入OP虚拟环境
+tools/op.sh venv
+# 编译OP
+tools/op.sh build
 ```
 
 &nbsp;
