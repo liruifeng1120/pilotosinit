@@ -203,6 +203,7 @@ clinfo -l
 Platform #0: AMD Accelerated Parallel Processing
  `-- Device #0: gfx90c:xnack+
 ```
+不要安装pocl-opencl-icd
 
 参考文档
 #https://amdgpu-install.readthedocs.io/en/latest/
