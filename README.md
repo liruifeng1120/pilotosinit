@@ -159,13 +159,13 @@ source ~/.bashrc
 
 ### 六、安装Openpilot
 ```
-#进入OP目录
+# 进入OP目录
 cd openpilot（或sunnypilot、sunnypilot-pc)
-#安装依赖环境
+# 安装依赖环境
 tools/op.sh setup
-#进入OP虚拟环境
+# 进入OP虚拟环境
 tools/op.sh venv
-#编译OP
+# 编译OP
 tools/op.sh build
 ```
 参考链接：
@@ -174,11 +174,11 @@ tools/op.sh build
 
 ### 七、启动Openpilot
 ```
-#进入OP目录
+# 进入OP目录
 cd openpilot（或sunnypilot、sunnypilot-pc)
-#进入OP虚拟环境
+# 进入OP虚拟环境
 tools/op.sh venv
-#启动OP,ROAD_CAM指定摄像头
+# 启动OP,ROAD_CAM指定摄像头
 USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
 ```
 参考链接：
@@ -186,13 +186,13 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
 
 ### 八、GPU驱动安装
 ```
-#下载安装包:
+# 下载安装包:
 wget https://repo.radeon.com/amdgpu-install/6.3.4/ubuntu/noble/amdgpu-install_6.3.60304-1_all.deb
-#安装驱动:
+# 安装驱动:
 dpkg -i amdgpu-install_6.3.60304-1_all.deb
-#usecase不要使用默认，避免导致显卡异常
+# usecase不要使用默认，避免导致显卡异常
 amdgpu-install --usecase=opencl --accept-eula
-#检查opencl是否正确
+# 检查opencl是否正确
 clinfo -l
 Platform #0: AMD Accelerated Parallel Processing
  `-- Device #0: gfx90c:xnack+
