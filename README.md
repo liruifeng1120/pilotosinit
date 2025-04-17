@@ -1,4 +1,4 @@
-# OP环境配置（免梯子）
+# OP环境配置
 
 
 ## **快速配置命令：**
@@ -11,6 +11,7 @@ Sunnypilot MM-X分支：sunnypilot-pc_src.tar.gz
 Sunnypilot yysnet分支：sunnypilot_yysnet_src.tar.gz
 Openpilot官方版本：openpilot_src.tar.gz
 ```
+如果需要最新原码，使用git更新（要解决梯子问题）
 
 ### 2、替换操作系统为国内源
 备份原始源文件
