@@ -255,7 +255,7 @@ _ar_ox_config = DeviceCameraConfig(CameraConfig(1920, 1080, 2740.503.0), _ar_ox_
 
 ```
 
-### 十、调整UI画面显示
+### 十一、调整UI画面显示
 /data/sunnypilot-pc/selfdrive/ui/ui.h
 
 ```
