@@ -100,7 +100,7 @@ tools/op.sh build
     tar zxvf uv-x86-64-unknown-linux-gnu-0.6.14.tar.gz -C ~
     ```
 
-### 三、更换APT源
+### 二、更换APT源
 
 1.  **备份现有源文件**：
     
@@ -137,7 +137,7 @@ tools/op.sh build
     
     - **说明**：更新APT包列表缓存。
 
-### 四、设置pip镜像源
+### 三、设置pip镜像源
 
 1.  **配置pip使用国内镜像**：
     
@@ -149,7 +149,7 @@ tools/op.sh build
     - **说明**：更换pip默认使用清华大学的PyPI镜像，加速第三方包的安装。
     - **注意事项**：可以通过`pip config list`检查配置是否生效。
 
-### 五、环境变量（永久配置）
+### 四、环境变量（永久配置）
 
 除了APT配置外，其他环境变量（如UV和pip的配置）在关闭当前终端后会失效。如果希望这些设置长期有效，可以将它们添加到~/.bashrc文件中：
 
@@ -163,7 +163,7 @@ echo 'export PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-### 六、安装Openpilot
+### 五、安装Openpilot
 ```
 # 进入OP目录
 cd openpilot（或sunnypilot、sunnypilot-pc)
@@ -178,7 +178,7 @@ tools/op.sh build
 
 - https://bgithub.xyz/commaai/openpilot/blob/master/tools/README.md
 
-### 七、启动Openpilot
+### 六、启动Openpilot
 ```
 # 进入OP目录
 cd openpilot（或sunnypilot、sunnypilot-pc)
@@ -190,7 +190,7 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
 参考链接：
 - https://bgithub.xyz/commaai/openpilot/tree/master/tools/webcam
 
-### 八、GPU驱动安装
+### 七、GPU驱动安装
 ```
 # 下载安装包:
 wget https://repo.radeon.com/amdgpu-install/6.3.4/ubuntu/noble/amdgpu-install_6.3.60304-1_all.deb
