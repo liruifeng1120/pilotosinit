@@ -208,7 +208,7 @@ Platform #0: AMD Accelerated Parallel Processing
 #https://amdgpu-install.readthedocs.io/en/latest/
 
 ### 八、GPU配置
-/data/sunnypilot-pc/selfdrive/modeld/modeld.py
+文件位置：/data/sunnypilot-pc/selfdrive/modeld/modeld.py
 
 ```
 if TICI:
@@ -218,7 +218,7 @@ else:
   os.environ['GPU'] = '1' # 修改为GPU(opencl)
 ```
 
-&nbsp;/data/sunnypilot-pc/selfdrive/modeld/SConscript
+文件位置：/data/sunnypilot-pc/selfdrive/modeld/SConscript
 
 ```
 if arch == 'larch64':
@@ -258,7 +258,7 @@ _ar_ox_config = DeviceCameraConfig(CameraConfig(1920, 1080, 2740.503.0), _ar_ox_
 ```
 
 ### 十一、调整UI画面显示
-/data/sunnypilot-pc/selfdrive/ui/ui.h
+文件位置：/data/sunnypilot-pc/selfdrive/ui/ui.h
 
 ```
 const Eigen::Matrix3f FCAM_INTRINSIC_MATRIX = (Eigen::Matrix3f() <<
