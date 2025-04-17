@@ -57,6 +57,8 @@ tools/op.sh venv
 tools/op.sh build
 ```
 
+### 5、剩下按下面第八步开始配置
+
 &nbsp;
 
 # 想了解原理可以往下看
