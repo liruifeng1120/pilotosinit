@@ -158,8 +158,107 @@ source ~/.bashrc
 ```
 
 ### 六、安装Openpilot
-
+```
+#进入OP目录
+cd openpilot（或sunnypilot、sunnypilot-pc)
+#安装依赖环境
+tools/op.sh setup
+#进入OP虚拟环境
+tools/op.sh venv
+#编译OP
+tools/op.sh build
+```
 参考链接：
 
 - https://bgithub.xyz/commaai/openpilot/blob/master/tools/README.md
+
+### 七、启动Openpilot
+```
+#进入OP目录
+cd openpilot（或sunnypilot、sunnypilot-pc)
+#进入OP虚拟环境
+tools/op.sh venv
+#启动OP,ROAD_CAM指定摄像头
+USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
+```
+参考链接：
 - https://bgithub.xyz/commaai/openpilot/tree/master/tools/webcam
+
+### 八、GPU驱动安装
+```
+#下载安装包:
+wget https://repo.radeon.com/amdgpu-install/6.3.4/ubuntu/noble/amdgpu-install_6.3.60304-1_all.deb
+#安装驱动:
+dpkg -i amdgpu-install_6.3.60304-1_all.deb
+#usecase不要使用默认，避免导致显卡异常
+amdgpu-install --usecase=opencl --accept-eula
+#检查opencl是否正确
+clinfo -l
+Platform #0: AMD Accelerated Parallel Processing
+ `-- Device #0: gfx90c:xnack+
+```
+
+参考文档
+#https://amdgpu-install.readthedocs.io/en/latest/
+
+### 八、GPU配置
+/data/sunnypilot-pc/selfdrive/modeld/modeld.py
+
+```
+if TICI:
+  from openpilot.selfdrive.modeld.runners.tinygrad_helpers import qcom_tensor_from_opencl_address
+  os.environ['QCOM'] = '1'
+else:
+  os.environ['GPU'] = '1' # 修改为GPU(opencl)
+```
+
+&nbsp;/data/sunnypilot-pc/selfdrive/modeld/SConscript
+
+```
+if arch == 'larch64':
+  device_string = 'QCOM=1'
+elif arch == 'Darwin':
+  device_string = 'CLANG=1 IMAGE=0'
+else:
+  device_string = 'GPU=1 BEAM=0 IMAGE=0' # 修改为GPU(opencl)
+```
+参考文档：https://github.com/commaai/tinygrad/tree/70266e9f94d5a247ccbb2f3a46e72a2fbdaf7a8e
+
+### 九、摄像头校对
+GMLCCalibration for Win摄像头标定查看焦距
+
+用摄像头拍棋盘的标定照片，从拍上下、左右、4个角8个方向拍的照片用于标定
+![输入图片说明](a06f62e86a2e8d2e861447e6a070328b.png)
+
+### 十、调整OP摄像头画面
+文件位置：/data/sunnypilot-pc/tools/webcam/camera.py
+
+```
+    def _configure_camera_format(self, target_fourcc):
+        """尝试设置摄像头的FourCC格式"""
+        fourcc = cv2.VideoWriter_fourcc(*target_fourcc)
+        self.cap.set(cv2.CAP_PROP_FOURCC, fourcc)
+        self.cap.set(cv2.CAP_PROP_FOURCC, fourcc)
+        self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1920)  # 分辨率,宽度
+        self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 1080) # 分辨率,高度
+        self.cap.set(cv2.CAP_PROP_FPS, 20) # 帧率
+```
+
+文件位置：/data/sunnypilot-pc/common/transformations/camera.py
+
+```
+_ar_ox_config = DeviceCameraConfig(CameraConfig(1920, 1080, 2740.503.0), _ar_ox_fisheye, _ar_ox_fisheye) #(宽,高,焦距)
+
+```
+
+### 十、调整UI画面显示
+/data/sunnypilot-pc/selfdrive/ui/ui.h
+
+```
+const Eigen::Matrix3f FCAM_INTRINSIC_MATRIX = (Eigen::Matrix3f() <<
+  2648.0, 0.0, 1920.0 / 2, # 分辨率宽度
+  0.0, 2470.503, 1080.0 / 2, # 分辨率高度
+  0.0, 0.0, 1.0).finished();
+
+```
+<span style="color: #fe0606;">**重新编译代码**</span>
