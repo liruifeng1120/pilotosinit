@@ -46,7 +46,7 @@ export PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
 export PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
 ```
 
-### 4、运行op
+### 4、安装与运行op
 ```
 # 进入OP目录
 cd openpilot（或sunnypilot、sunnypilot-pc)
@@ -56,6 +56,8 @@ tools/op.sh setup
 tools/op.sh venv
 # 编译OP
 tools/op.sh build
+# 启动OP,ROAD_CAM指定摄像头
+USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
 ```
 
 ### 5、剩下按下面第七步开始配置
