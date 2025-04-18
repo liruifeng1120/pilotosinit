@@ -11,6 +11,7 @@ Sunnypilot MM-X分支：sunnypilot-pc_src.tar.gz
 Sunnypilot yysnet分支：sunnypilot_yysnet_src.tar.gz
 Openpilot官方版本：openpilot_src.tar.gz
 ```
+将下载的压缩包解释到/data目录下，没有自行创建，如果放置在其他目录，后续操作文件的路径换成相应的路径即可
 如果需要最新原码，使用git更新（要解决梯子问题）
 
 ### 2、替换操作系统为国内源
