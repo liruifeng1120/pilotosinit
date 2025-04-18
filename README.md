@@ -204,7 +204,7 @@ clinfo -l
 Platform #0: AMD Accelerated Parallel Processing
  `-- Device #0: gfx90c:xnack+
 ```
-不要安装pocl-opencl-icd
+不要安装```pocl-opencl-icd```
 
 参考文档
 #https://amdgpu-install.readthedocs.io/en/latest/
@@ -217,7 +217,7 @@ if TICI:
   from openpilot.selfdrive.modeld.runners.tinygrad_helpers import qcom_tensor_from_opencl_address
   os.environ['QCOM'] = '1'
 else:
-  os.environ['GPU'] = '1' # 修改为GPU(opencl)
+  os.environ['GPU'] = '1' # 启用GPU(opencl)加速
 ```
 
 文件位置：/data/sunnypilot-pc/selfdrive/modeld/SConscript
@@ -228,14 +228,14 @@ if arch == 'larch64':
 elif arch == 'Darwin':
   device_string = 'CLANG=1 IMAGE=0'
 else:
-  device_string = 'GPU=1 BEAM=0 IMAGE=0' # 修改为GPU(opencl)
+  device_string = 'GPU=1 BEAM=0 IMAGE=0' # 确保使用GPU(opencl)
 ```
 参考文档：https://github.com/commaai/tinygrad/tree/70266e9f94d5a247ccbb2f3a46e72a2fbdaf7a8e
 
 ### 九、摄像头校对
 GMLCCalibration for Win摄像头标定查看焦距，可以从百度网盘下载：GMLCCalibration.zip
 
-用摄像头拍棋盘的标定照片，从上下、左右、4个角8个方向拍的照片用于标定
+用摄像头拍棋盘的标定照片，从8个方向（上下、左右、4个角）拍摄的照片用于焦距标定
 ![输入图片说明](a06f62e86a2e8d2e861447e6a070328b.png)
 
 ### 十、调整OP摄像头画面
