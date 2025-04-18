@@ -233,7 +233,7 @@ else:
 参考文档：https://github.com/commaai/tinygrad/tree/70266e9f94d5a247ccbb2f3a46e72a2fbdaf7a8e
 
 ### 九、摄像头校对
-GMLCCalibration for Win摄像头标定查看焦距
+GMLCCalibration for Win摄像头标定查看焦距，可以从百度网盘下载：GMLCCalibration.zip
 
 用摄像头拍棋盘的标定照片，从上下、左右、4个角8个方向拍的照片用于标定
 ![输入图片说明](a06f62e86a2e8d2e861447e6a070328b.png)
