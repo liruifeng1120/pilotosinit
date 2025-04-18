@@ -193,7 +193,7 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
 参考链接：
 - https://bgithub.xyz/commaai/openpilot/tree/master/tools/webcam
 
-### 七、GPU驱动安装
+### 七、AMD GPU驱动安装
 ```
 # 下载安装包:
 wget https://repo.radeon.com/amdgpu-install/6.3.4/ubuntu/noble/amdgpu-install_6.3.60304-1_all.deb
