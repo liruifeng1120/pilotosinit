@@ -50,12 +50,12 @@ export PIP_TRUSTED_HOST=mirrors.aliyun.com
 Sunnypilot新版本的代码默认GPU推理，必须先安装对应GPU的OpenCL驱动，否则无法编译。
 解决方法：
 
-- AMD的显卡按下面的第七步的方法安装
-- 其他显卡参考对应品牌的方法安装
-- 安装CPU OpenCL驱动pocl-opencl-icd（只是绕过编译，最后还是无法使用，会报频率低）
+- AMD的显卡按下面的第七步的方法安装驱动
+- 其他显卡参考对应品牌的方法安装驱动
+- 安装CPU OpenCL驱动pocl-opencl-icd（只是绕过编译，最后还是无法使用的，会报帧率低）
 
 
-### 4、安装与运行op
+### 5、安装与运行op
 从网盘下载的代码已包含了LFS对象，但安装时会执行git lfs pull进行更新，如果有网络问题将会导致安装失败，可以将更新代码注释，如果要更新先解决梯子问题
 文件位置：/data/sunnypilot-pc/tools/op.sh
 ```
@@ -102,8 +102,8 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
 2.  **更换UV源**：
     
     ```
-    export UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
-    export EXTRA_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+    export UV_INDEX_URL=https://mirrors.aliyun.com/pypi/simple
+    export EXTRA_INDEX_URL=https://mirrors.aliyun.com/pypi/simple
     ```
     
     - **说明**：配置UV使用国内清华的PyPI镜像源，加速软件包下载。
@@ -136,19 +136,19 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
     拷贝以下命令替换ubuntu.sources：
     
     ```
-    sudo cat <<'EOF' > /etc/apt/sources.list.d/ubuntu.sources
-    Types: deb
-    URIs: http://mirrors.tuna.tsinghua.edu.cn/ubuntu/
-    Suites: noble noble-updates noble-backports
-    Components: main restricted universe multiverse
-    Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
-    
-    Types: deb
-    URIs: http://mirrors.tuna.tsinghua.edu.cn/ubuntu/
-    Suites: noble-security
-    Components: main restricted universe multiverse
-    Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
-    EOF
+    sudo bash -c 'cat <<EOF > /etc/apt/sources.list.d/ubuntu.sources
+Types: deb
+URIs: https://mirrors.aliyun.com/ubuntu/
+Suites: noble noble-updates noble-backports
+Components: main restricted universe multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+Types: deb
+URIs: https://mirrors.aliyun.com/ubuntu/
+Suites: noble-security
+Components: main restricted universe multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+EOF'
     ```
     
     - **说明**：使用国内清华大学镜像站作为新的APT源，加速软件包下载。
@@ -165,8 +165,8 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
 1.  **配置pip使用国内镜像**：
     
     ```
-    export PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
-    export PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
+    export PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple
+    export PIP_TRUSTED_HOST=mirrors.aliyun.com
     ```
     
     - **说明**：更换pip默认使用清华大学的PyPI镜像，加速第三方包的安装。
@@ -178,11 +178,11 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
 
 ```
 echo 'export UV_Installer_GHE__Base_URL="https://ghfast.top/https://github.com"' >> ~/.bashrc 
-echo 'export UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple' >> ~/.bashrc 
-echo 'export EXTRA_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple' >> ~/.bashrc 
+echo 'export UV_INDEX_URL=https://mirrors.aliyun.com/pypi/simple' >> ~/.bashrc 
+echo 'export EXTRA_INDEX_URL=https://mirrors.aliyun.com/pypi/simple' >> ~/.bashrc 
 echo 'export UV_HTTP_TIMEOUT=600' >> ~/.bashrc 
-echo 'export PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple' >> ~/.bashrc 
-echo 'export PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn' >> ~/.bashrc 
+echo 'export PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple' >> ~/.bashrc 
+echo 'export PIP_TRUSTED_HOST=mirrors.aliyun.com' >> ~/.bashrc 
 source ~/.bashrc
 ```
 
