@@ -237,7 +237,8 @@ amdgpu-install --usecase=opencl --accept-eula
 # 检查opencl是否正确
 clinfo -l
 Platform #0: AMD Accelerated Parallel Processing
- `-- Device #0: gfx90c:xnack+
+ -- Device #0: gfx90c:xnack+
+# 参考文档:https://amdgpu-install.readthedocs.io/en/latest/
 ```
 - Intel
 ```
@@ -248,10 +249,9 @@ Platform #0: AMD Accelerated Parallel Processing
 待增加
 ```
 
-不要安装```pocl-opencl-icd```
+ **不要安装```pocl-opencl-icd```** 
 
-参考文档
-#https://amdgpu-install.readthedocs.io/en/latest/
+
 
 ### 八、GPU配置
 文件位置：/data/sunnypilot-pc/selfdrive/modeld/modeld.py
