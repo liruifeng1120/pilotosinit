@@ -20,7 +20,7 @@ sudo mv /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list.d/ubuntu.so
 ```
 以下为1条命令，全部一起复制粘贴到终端运行
 ```
-sudo cat <<'EOF' > /etc/apt/sources.list.d/ubuntu.sources
+sudo bash -c 'cat <<EOF > /etc/apt/sources.list.d/ubuntu.sources
 Types: deb
 URIs: http://mirrors.tuna.tsinghua.edu.cn/ubuntu/
 Suites: noble noble-updates noble-backports
@@ -32,7 +32,7 @@ URIs: http://mirrors.tuna.tsinghua.edu.cn/ubuntu/
 Suites: noble-security
 Components: main restricted universe multiverse
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
-EOF
+EOF'
 ```
 
 
@@ -46,7 +46,27 @@ export PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
 export PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
 ```
 
+### 4、安装OpenCL驱动
+Sunnypilot新版本的代码默认GPU推理，必须先安装对应GPU的OpenCL驱动，否则无法编译
+解决方法：
+
+- AMD的显卡按下面的第七步的方法安装
+- 其他显卡参考对应品牌的方法安装
+- 安装CPU OpenCL驱动pocl-opencl-icd（只是绕过编译，最后还是无法使用，会报频率低）
+
+
 ### 4、安装与运行op
+从网盘下载的代码已包含了LFS对象，但安装时会执行git lfs pull进行更新，如果有网络问题将会导致安装失败，可以将更新代码注释，如果要更新先解决梯子问题
+文件位置：/data/sunnypilot-pc/tools/op.sh
+```
+# echo "Pulling git lfs files..."
+#  st="$(date +%s)"
+#  if ! git lfs pull; then
+#    echo -e " ↳ [${RED}✗${NC}] Pulling git lfs files failed!"
+#    loge "ERROR_GIT_LFS"
+#    return 1
+#  fi
+```
 ```
 # 进入OP目录
 cd openpilot（或sunnypilot、sunnypilot-pc)
@@ -167,6 +187,18 @@ source ~/.bashrc
 ```
 
 ### 五、安装Openpilot
+从网盘下载的代码已包含了LFS对象，但安装时会执行git lfs pull进行更新，如果有网络问题将会导致安装失败，可以将更新代码注释，如果要更新先解决梯子问题
+文件位置：/data/sunnypilot-pc/tools/op.sh
+```
+# echo "Pulling git lfs files..."
+#  st="$(date +%s)"
+#  if ! git lfs pull; then
+#    echo -e " ↳ [${RED}✗${NC}] Pulling git lfs files failed!"
+#    loge "ERROR_GIT_LFS"
+#    return 1
+#  fi
+```
+
 ```
 # 进入OP目录
 cd openpilot（或sunnypilot、sunnypilot-pc)
@@ -193,7 +225,8 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
 参考链接：
 - https://bgithub.xyz/commaai/openpilot/tree/master/tools/webcam
 
-### 七、AMD GPU驱动安装
+### 七、GPU驱动安装
+- AMD
 ```
 # 下载安装包:
 wget https://repo.radeon.com/amdgpu-install/6.3.4/ubuntu/noble/amdgpu-install_6.3.60304-1_all.deb
@@ -206,6 +239,15 @@ clinfo -l
 Platform #0: AMD Accelerated Parallel Processing
  `-- Device #0: gfx90c:xnack+
 ```
+- Intel
+```
+待增加
+```
+- Nvidia
+```
+待增加
+```
+
 不要安装```pocl-opencl-icd```
 
 参考文档
