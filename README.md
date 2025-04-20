@@ -47,7 +47,7 @@ export PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
 ```
 
 ### 4、安装OpenCL驱动
-Sunnypilot新版本的代码默认GPU推理，必须先安装对应GPU的OpenCL驱动，否则无法编译
+Sunnypilot新版本的代码默认GPU推理，必须先安装对应GPU的OpenCL驱动，否则无法编译。
 解决方法：
 
 - AMD的显卡按下面的第七步的方法安装
