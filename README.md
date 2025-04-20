@@ -134,21 +134,20 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
     - **说明**：备份当前的APT源配置，以防万一需要恢复。
 2.  **设置新的APT源**：  
     拷贝以下命令替换ubuntu.sources：
-    
     ```
     sudo bash -c 'cat <<EOF > /etc/apt/sources.list.d/ubuntu.sources
-Types: deb
-URIs: https://mirrors.aliyun.com/ubuntu/
-Suites: noble noble-updates noble-backports
-Components: main restricted universe multiverse
-Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+    Types: deb
+    URIs: https://mirrors.aliyun.com/ubuntu/
+    Suites: noble noble-updates noble-backports
+    Components: main restricted universe multiverse
+    Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
 
-Types: deb
-URIs: https://mirrors.aliyun.com/ubuntu/
-Suites: noble-security
-Components: main restricted universe multiverse
-Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
-EOF'
+    Types: deb
+    URIs: https://mirrors.aliyun.com/ubuntu/
+    Suites: noble-security
+    Components: main restricted universe multiverse
+    Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+    EOF'
     ```
     
     - **说明**：使用国内清华大学镜像站作为新的APT源，加速软件包下载。
