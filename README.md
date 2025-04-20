@@ -106,7 +106,7 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
     export EXTRA_INDEX_URL=https://mirrors.aliyun.com/pypi/simple
     ```
     
-    - **说明**：配置UV使用国内清华的PyPI镜像源，加速软件包下载。
+    - **说明**：配置UV使用国内阿里云的PyPI镜像源，加速软件包下载。
 3.  **调整超时时间**：
     
     ```
@@ -150,7 +150,7 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
     EOF'
     ```
     
-    - **说明**：使用国内清华大学镜像站作为新的APT源，加速软件包下载。
+    - **说明**：使用阿里云镜像站作为新的APT源，加速软件包下载。
 3.  **更新APT缓存列表索引**：
     
     ```
@@ -168,7 +168,7 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
     export PIP_TRUSTED_HOST=mirrors.aliyun.com
     ```
     
-    - **说明**：更换pip默认使用清华大学的PyPI镜像，加速第三方包的安装。
+    - **说明**：更换pip默认使用阿里云的PyPI镜像，加速第三方包的安装。
     - **注意事项**：可以通过`pip config list`检查配置是否生效。
 
 ### 四、环境变量（永久配置）
