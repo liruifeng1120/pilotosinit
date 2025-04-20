@@ -22,13 +22,13 @@ sudo mv /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list.d/ubuntu.so
 ```
 sudo bash -c 'cat <<EOF > /etc/apt/sources.list.d/ubuntu.sources
 Types: deb
-URIs: http://mirrors.tuna.tsinghua.edu.cn/ubuntu/
+URIs: https://mirrors.aliyun.com/ubuntu/
 Suites: noble noble-updates noble-backports
 Components: main restricted universe multiverse
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
 
 Types: deb
-URIs: http://mirrors.tuna.tsinghua.edu.cn/ubuntu/
+URIs: https://mirrors.aliyun.com/ubuntu/
 Suites: noble-security
 Components: main restricted universe multiverse
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
@@ -39,11 +39,11 @@ EOF'
 ### 3、python配置
 ```
 export UV_Installer_GHE__Base_URL="https://ghfast.top/https://github.com"
-export UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
-export EXTRA_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
+export UV_INDEX_URL=https://mirrors.aliyun.com/pypi/simple
+export EXTRA_INDEX_URL=https://mirrors.aliyun.com/pypi/simple
 export UV_HTTP_TIMEOUT=600
-export PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
-export PIP_TRUSTED_HOST=pypi.tuna.tsinghua.edu.cn
+export PIP_INDEX_URL=https://mirrors.aliyun.com/pypi/simple
+export PIP_TRUSTED_HOST=mirrors.aliyun.com
 ```
 
 ### 4、安装OpenCL驱动
