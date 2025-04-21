@@ -231,7 +231,7 @@ wget https://repo.radeon.com/amdgpu-install/6.3.4/ubuntu/noble/amdgpu-install_6.
 # 安装驱动:
 dpkg -i amdgpu-install_6.3.60304-1_all.deb
 # usecase不要使用默认，避免导致显卡异常
-amdgpu-install --usecase=opencl --accept-eula
+sudo amdgpu-install --usecase=opencl --accept-eula
 # 检查opencl是否正确
 clinfo -l
 Platform #0: AMD Accelerated Parallel Processing
