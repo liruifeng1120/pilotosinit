@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Exec=gnome-terminal -e "bash -c '/home/ubuntu/launch_pc.sh;$SHELL'"
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+Name[zh_CN]=Sunnypilot
+Name=Sunnypilot
+Comment[zh_CN]=
+Comment=
