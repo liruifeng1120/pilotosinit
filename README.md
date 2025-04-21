@@ -313,3 +313,27 @@ const Eigen::Matrix3f FCAM_INTRINSIC_MATRIX = (Eigen::Matrix3f() <<
 
 ```
 <span style="color: #fe0606;">**重新编译代码**</span>，<span style="color: #fe0606;">**重新编译代码**</span>，<span style="color: #fe0606;">**重新编译代码**</span>
+```
+# 进入OP虚拟环境
+tools/op.sh venv
+# 编译OP
+tools/op.sh build
+```
+
+### 十二、快捷栏图标及自启动
+启动脚本在网盘里面：sunnypilot.desktop，autostart_lauch_pc.sh.desktop，lauch_pc.sh,logo.ico
+将上面4个文件拷贝到相应的位置,下面以用户名为ubuntu为例，其他用户和OP路径不一样请自行替换
+```
+#增加快捷栏图标
+cp logo.ico /home/ubuntu/
+cp sunnypilot.desktop /usr/share/applications/
+chmod +x /usr/share/applications/sunnypilot.desktop
+#增加启动脚本
+cp lauch_pc.sh /home/ubuntu/
+chmod +x /home/ubuntu/lauch_pc.sh
+#增加开机启动脚本
+cp autostart_lauch_pc.sh.desktop /home/ubuntu/.config/autostart/
+chmod +x /home/ubuntu/.config/autostart/autostart_lauch_pc.sh.desktop
+
+
+```
