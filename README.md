@@ -173,7 +173,7 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
 
 ### 四、环境变量（永久配置）
 
-除了APT配置外，其他环境变量（如UV和pip的配置）在关闭当前终端后会失效。如果希望这些设置长期有效，可以将它们添加到~/.bashrc文件中：
+除了APT配置外，其他环境变量（如UV和pip的配置）在关闭当前终端或者切换用户后会失效。如果希望这些设置长期有效，可以将它们添加到对应用户的~/.bashrc文件中：
 
 ```
 echo 'export UV_Installer_GHE__Base_URL="https://ghfast.top/https://github.com"' >> ~/.bashrc 
