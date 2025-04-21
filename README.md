@@ -51,7 +51,7 @@ Sunnypilot新版本的代码默认GPU推理，必须先安装对应GPU的OpenCL�
 
 - AMD的显卡按下面的第七步的方法安装驱动
 - 其他显卡参考对应品牌的方法安装驱动
-- 安装CPU OpenCL驱动pocl-opencl-icd（只是绕过编译，最后还是无法使用的，会报帧率低）
+- 安装CPU OpenCL驱动pocl-opencl-icd（只是绕过编译，最后还是无法使用的，会报skipping model eval.Dropped X frames或帧率低）
 
 
 ### 5、安装与运行op
