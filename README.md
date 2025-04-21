@@ -229,7 +229,7 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
 # 下载安装包:
 wget https://repo.radeon.com/amdgpu-install/6.3.4/ubuntu/noble/amdgpu-install_6.3.60304-1_all.deb
 # 安装驱动:
-dpkg -i amdgpu-install_6.3.60304-1_all.deb
+sudo dpkg -i amdgpu-install_6.3.60304-1_all.deb
 # usecase不要使用默认，避免导致显卡异常
 sudo amdgpu-install --usecase=opencl --accept-eula
 # 检查opencl是否正确
