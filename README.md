@@ -18,7 +18,7 @@ Openpilot官方版本：openpilot_src.tar.gz
 ```
 sudo mv /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list.d/ubuntu.sources.bak
 ```
-以下为1条命令，全部一起复制粘贴到终端运行
+以下为1条命令，全部一起复制粘贴到终端运行，该命令会提示输入当前用户的密码并确认用户有sudo权限和密码正确，否则会提示无权限。
 ```
 sudo bash -c 'cat <<EOF > /etc/apt/sources.list.d/ubuntu.sources
 Types: deb
