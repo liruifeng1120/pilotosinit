@@ -1,8 +1,7 @@
 # OP环境配置
 
-
 ## **快速配置命令：**
-
+[安装视频](https://gitee.com/huheas/pilotosinit/raw/master/install.mp4)
 
 ### 1、下载原码
 链接: https://pan.baidu.com/s/1nAmXfgMTmYEtvFvFAtmNIw?pwd=dqq8 
