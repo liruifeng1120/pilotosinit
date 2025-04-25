@@ -185,7 +185,33 @@ echo 'export PIP_TRUSTED_HOST=mirrors.aliyun.com' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-### 五、安装Openpilot
+### 五、GPU驱动安装
+- AMD
+```
+# 下载安装包:
+wget https://repo.radeon.com/amdgpu-install/6.3.4/ubuntu/noble/amdgpu-install_6.3.60304-1_all.deb
+# 安装驱动:
+sudo dpkg -i amdgpu-install_6.3.60304-1_all.deb
+# usecase不要使用默认，避免导致显卡异常
+sudo amdgpu-install --usecase=opencl --accept-eula
+# 检查opencl是否正确
+clinfo -l
+Platform #0: AMD Accelerated Parallel Processing
+ -- Device #0: gfx90c:xnack+  #Device必须要看到有设备
+# 参考文档:https://amdgpu-install.readthedocs.io/en/latest/
+```
+- Intel
+```
+待增加
+```
+- Nvidia
+```
+待增加
+```
+
+ **不要安装```pocl-opencl-icd```** 
+
+### 六、安装Openpilot
 从网盘下载的代码已包含了LFS对象，但安装时会执行git lfs pull进行更新，如果有网络问题将会导致安装失败，可以将更新代码注释，如果要更新先解决梯子问题
 文件位置：/data/sunnypilot-pc/tools/op.sh
 ```
@@ -212,7 +238,7 @@ tools/op.sh build
 
 - https://bgithub.xyz/commaai/openpilot/blob/master/tools/README.md
 
-### 六、启动Openpilot
+### 七、启动Openpilot
 ```
 # 进入OP目录
 cd openpilot（或sunnypilot、sunnypilot-pc)
@@ -224,35 +250,12 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
 参考链接：
 - https://bgithub.xyz/commaai/openpilot/tree/master/tools/webcam
 
-### 七、GPU驱动安装
-- AMD
-```
-# 下载安装包:
-wget https://repo.radeon.com/amdgpu-install/6.3.4/ubuntu/noble/amdgpu-install_6.3.60304-1_all.deb
-# 安装驱动:
-sudo dpkg -i amdgpu-install_6.3.60304-1_all.deb
-# usecase不要使用默认，避免导致显卡异常
-sudo amdgpu-install --usecase=opencl --accept-eula
-# 检查opencl是否正确
-clinfo -l
-Platform #0: AMD Accelerated Parallel Processing
- -- Device #0: gfx90c:xnack+  #Device必须要看到有设备
-# 参考文档:https://amdgpu-install.readthedocs.io/en/latest/
-```
-- Intel
-```
-待增加
-```
-- Nvidia
-```
-待增加
-```
-
- **不要安装```pocl-opencl-icd```** 
 
 
 
 ### 八、GPU配置
+注：最新的代码默认是GPU（opencl)不需要修改
+
 文件位置：/data/sunnypilot-pc/selfdrive/modeld/modeld.py
 
 ```
