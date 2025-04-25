@@ -235,7 +235,7 @@ sudo amdgpu-install --usecase=opencl --accept-eula
 # 检查opencl是否正确
 clinfo -l
 Platform #0: AMD Accelerated Parallel Processing
- -- Device #0: gfx90c:xnack+
+ -- Device #0: gfx90c:xnack+  #Device必须要看到有设备
 # 参考文档:https://amdgpu-install.readthedocs.io/en/latest/
 ```
 - Intel
