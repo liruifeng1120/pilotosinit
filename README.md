@@ -2,7 +2,7 @@
 
 ## **快速配置命令：**
 [安装视频](https://gitee.com/huheas/pilotosinit/raw/master/install.mp4)
-(视频不含GPU驱动安装，如果要使用GPU加速要先安装驱动，如果后装驱动要重新编译）
+(视频不含GPU驱动安装，如果要使用GPU加速要先安装驱动，如果后装驱动**要重新编译**）
 
 ### 1、下载原码
 链接: https://pan.baidu.com/s/1nAmXfgMTmYEtvFvFAtmNIw?pwd=dqq8 
@@ -52,7 +52,7 @@ Sunnypilot新版本的代码默认GPU推理，必须先安装对应GPU的OpenCL�
 
 - AMD的显卡按下面的第五步的方法安装驱动
 - 其他显卡参考对应品牌的方法安装驱动
-- 安装CPU OpenCL驱动pocl-opencl-icd（只是绕过编译，最后还是无法使用的，会报skipping model eval.Dropped X frames或帧率低）
+- 安装CPU OpenCL驱动pocl-opencl-icd（只是绕过编译，如果CPU算力不够最后还是无法使用的，会报skipping model eval.Dropped X frames或帧率低）
 
 
 ### 5、安装与运行op
@@ -194,6 +194,9 @@ wget https://repo.radeon.com/amdgpu-install/6.3.4/ubuntu/noble/amdgpu-install_6.
 sudo dpkg -i amdgpu-install_6.3.60304-1_all.deb
 # usecase不要使用默认，避免导致显卡异常
 sudo amdgpu-install --usecase=opencl --accept-eula
+# 增加当前用户到render和video组
+sudo usermod -a -G render $LOGNAME
+sudo usermod -a -G video $LOGNAME
 # 检查opencl是否正确
 clinfo -l
 Platform #0: AMD Accelerated Parallel Processing
@@ -209,7 +212,7 @@ Platform #0: AMD Accelerated Parallel Processing
 待增加
 ```
 
- **不要安装```pocl-opencl-icd```** 
+ **不要安装```pocl-opencl-icd```,修改推理类型后要重新编译代码，重新编译代码，重新编译代码** 
 
 ### 六、安装Openpilot
 从网盘下载的代码已包含了LFS对象，但安装时会执行git lfs pull进行更新，如果有网络问题将会导致安装失败，可以将更新代码注释，如果要更新先解决梯子问题
@@ -325,18 +328,18 @@ tools/op.sh build
 
 ### 十二、快捷栏图标及自启动
 启动脚本在网盘里面：sunnypilot.desktop，autostart_lauch_pc.sh.desktop，lauch_pc.sh,logo.ico
-将上面4个文件拷贝到相应的位置,下面以用户名为ubuntu为例，其他用户和OP路径不一样请自行替换
+将上面4个文件拷贝到相应的位置,其他用户和OP路径不一样请自行替换
 ```
 #增加快捷栏图标
-cp logo.ico /home/ubuntu/
+cp logo.ico /home/$LOGNAME/
 cp sunnypilot.desktop /usr/share/applications/
 chmod +x /usr/share/applications/sunnypilot.desktop
 #增加启动脚本
-cp lauch_pc.sh /home/ubuntu/
-chmod +x /home/ubuntu/lauch_pc.sh
+cp lauch_pc.sh /home/$LOGNAME/
+chmod +x /home/$LOGNAME/lauch_pc.sh
 #增加开机启动脚本
-cp autostart_lauch_pc.sh.desktop /home/ubuntu/.config/autostart/
-chmod +x /home/ubuntu/.config/autostart/autostart_lauch_pc.sh.desktop
-
-
+cp autostart_launch_pc.sh.desktop /home/$LOGNAME/.config/autostart/
+chmod +x /home/$LOGNAME/.config/autostart/autostart_lauch_pc.sh.desktop
+#去掉sudo密码认证
+echo "$LOGNAME ALL=NOPASSWD: ALL" |sudo tee -a /etc/sudoers
 ```
