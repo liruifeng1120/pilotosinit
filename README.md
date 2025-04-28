@@ -212,9 +212,9 @@ Platform #0: AMD Accelerated Parallel Processing
 待增加
 ```
 
- **不要安装```pocl-opencl-icd```**
- 如果安排错驱动一定要把对应厂家OpenCL相关卸载干净，不然会有相互影响导致OP无法正确识别哪个是可用的OpenCL设备
- 修改CPU或GPU推理类型后要**重新编译代码，重新编译代码，重新编译代码** 
+ - **不要安装```pocl-opencl-icd```**
+ - 如果安排错驱动一定要把对应厂家OpenCL相关卸载干净，不然会有相互影响导致OP无法正确识别哪个是可用的OpenCL设备
+ - 修改CPU或GPU推理类型后要**重新编译代码，重新编译代码，重新编译代码** 
 
 ### 六、安装Openpilot
 从网盘下载的代码已包含了LFS对象，但安装时会执行git lfs pull进行更新，如果有网络问题将会导致安装失败，可以将更新代码注释，如果要更新先解决梯子问题
