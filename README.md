@@ -2,7 +2,7 @@
 
 ## **快速配置命令：**
 [安装视频](https://gitee.com/huheas/pilotosinit/raw/master/install.mp4)
-(视频不含GPU驱动安装，如果要使用GPU加速要先安装驱动，如果后装驱动**要重新编译**）
+(视频不含GPU驱动安装，如果要使用GPU加速要先安装好驱动再编译OP，如果后装驱动**要重新编译**）
 
 ### 1、下载原码
 链接: https://pan.baidu.com/s/1nAmXfgMTmYEtvFvFAtmNIw?pwd=dqq8 
