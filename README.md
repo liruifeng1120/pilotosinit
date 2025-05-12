@@ -194,6 +194,7 @@ wget https://repo.radeon.com/amdgpu-install/6.3.4/ubuntu/noble/amdgpu-install_6.
 sudo dpkg -i amdgpu-install_6.3.60304-1_all.deb
 # usecase不要使用默认，避免导致显卡异常
 sudo amdgpu-install --usecase=opencl --accept-eula
+sudo apt install clinfo darktable
 # 增加当前用户到render和video组
 sudo usermod -a -G render $LOGNAME
 sudo usermod -a -G video $LOGNAME
@@ -204,17 +205,43 @@ Platform #0: AMD Accelerated Parallel Processing
 # 参考文档:https://amdgpu-install.readthedocs.io/en/latest/
 ```
 - Intel
+Gen12以前的CPU只能24.35.30872.22以前的版本
 ```
-待增加
+#下载Intel compute-runtime安装包：
+mkdir neo && cd neo
+wget https://github.com/intel/intel-graphics-compiler/releases/download/igc-1.0.17537.20/intel-igc-core_1.0.17537.20_amd64.deb
+wget https://github.com/intel/intel-graphics-compiler/releases/download/igc-1.0.17537.20/intel-igc-opencl_1.0.17537.20_amd64.deb
+wget https://github.com/intel/compute-runtime/releases/download/24.35.30872.22/intel-level-zero-gpu-legacy1_1.3.30872.22_amd64.deb
+wget https://github.com/intel/compute-runtime/releases/download/24.35.30872.22/intel-level-zero-gpu_1.3.30872.22_amd64.deb
+wget https://github.com/intel/compute-runtime/releases/download/24.35.30872.22/intel-opencl-icd-legacy1_24.35.30872.22_amd64.deb
+wget https://github.com/intel/compute-runtime/releases/download/24.35.30872.22/intel-opencl-icd_24.35.30872.22_amd64.deb
+wget https://github.com/intel/compute-runtime/releases/download/24.35.30872.22/libigdgmm12_22.5.0_amd64.deb
+#安装软件包：
+sudo dpkg -i *.deb
+sudo apt install ocl-icd-libopencl1 clinfo darktable
+#检查opencl是否正确
+#可通过clinfo或darktable-cltest检查opencl是否正常
+#参考文档
+#https://github.com/intel/compute-runtime/releases
 ```
 - Nvidia
 ```
-待增加
+#下载安装包
+wget https://us.download.nvidia.com/XFree86/Linux-x86_64/570.133.07/NVIDIA-Linux-x86_64-570.133.07.run
+#安装驱动
+chmod +x NVIDIA-Linux-x86_64-570.133.07.run
+./NVIDIA-Linux-x86_64-570.133.07.run --accept-license --silent --no-nouveau-check --disable-nouveau
+sudo apt install clinfo darktable
+#检查opencl是否正确
+#可通过clinfo或darktable-cltest检查opencl是否正常
+#参考文档：
+#https://docs.nvidia.com/datacenter/tesla/pdf/NVIDIA_Driver_Installation_Quickstart.pdf
 ```
 
  - **不要安装```pocl-opencl-icd```**
  - 如果安排错驱动一定要把对应厂家OpenCL相关卸载干净，不然会有相互影响导致OP无法正确识别哪个是可用的OpenCL设备
  - 修改CPU或GPU推理类型后要**重新编译代码，重新编译代码，重新编译代码** 
+ - 如果无法确认新驱动是否生效可以尝试先**重启**再进行验证
 
 ### 六、安装Openpilot
 从网盘下载的代码已包含了LFS对象，但安装时会执行git lfs pull进行更新，如果有网络问题将会导致安装失败，可以将更新代码注释，如果要更新先解决梯子问题
