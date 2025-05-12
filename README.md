@@ -205,8 +205,8 @@ Platform #0: AMD Accelerated Parallel Processing
 # 参考文档:https://amdgpu-install.readthedocs.io/en/latest/
 ```
 - Intel
-Gen12以前的CPU只能24.35.30872.22以前的版本
 ```
+#Gen12以前的CPU只能24.35.30872.22以前的版本
 #下载Intel compute-runtime安装包：
 mkdir neo && cd neo
 wget https://github.com/intel/intel-graphics-compiler/releases/download/igc-1.0.17537.20/intel-igc-core_1.0.17537.20_amd64.deb
