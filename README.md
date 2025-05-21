@@ -76,8 +76,8 @@ tools/op.sh setup
 tools/op.sh venv
 # 编译OP
 tools/op.sh build
-# 启动OP,ROAD_CAM指定摄像头
-USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
+# 启动OP,ROAD_CAM指定摄像头,NO_DM驾驶监控开关(注意安全驾驶，关闭驾驶监控仅用测试，正常驾驶请打开驾驶监控功能)
+USE_WEBCAM=1 ROAD_CAM=0 NO_DM=0 system/manager/manager.py
 ```
 
 ### 5、剩下按下面第七步开始配置
