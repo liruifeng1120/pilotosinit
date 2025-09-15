@@ -264,7 +264,7 @@ tools/op.sh setup
 # 进入OP虚拟环境
 tools/op.sh venv
 # 编译OP
-tools/op.sh build
+scons -u -j$(nproc)
 ```
 参考链接：
 
