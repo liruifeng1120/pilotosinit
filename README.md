@@ -355,7 +355,7 @@ tools/op.sh venv
 tools/op.sh build
 ```
 
-### 十二、快捷栏图标及自启动
+### 十二、快捷栏图标及自启动和跳过开机输入密码
 启动脚本在网盘里面：sunnypilot.desktop，autostart_lauch_pc.sh.desktop，lauch_pc.sh,logo.ico
 将上面4个文件拷贝到相应的位置,其他用户和OP路径不一样请自行替换
 ```
@@ -372,3 +372,4 @@ chmod +x /home/$LOGNAME/.config/autostart/autostart_lauch_pc.sh.desktop
 #去掉sudo密码认证
 echo "$LOGNAME ALL=NOPASSWD: ALL" |sudo tee -a /etc/sudoers
 ```
+
