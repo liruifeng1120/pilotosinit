@@ -4,6 +4,19 @@
 [安装视频](https://gitee.com/huheas/pilotosinit/raw/master/install.mp4)
 (视频不含GPU驱动安装，如果要使用GPU加速要先安装好驱动再编译OP，如果后装驱动**要重新编译**）
 
+## **常用代码**
+```
+source .venv/bin/activate
+USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
+```
+
+```
+source .venv/bin/activate
+scons -u -j$(nproc)
+```
+
+
+
 ### 1、下载原码
 链接: https://pan.baidu.com/s/1nAmXfgMTmYEtvFvFAtmNIw?pwd=dqq8 
 ```
