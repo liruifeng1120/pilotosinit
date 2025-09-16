@@ -17,7 +17,6 @@ scons -u -j$(nproc)
 
 ```
 git cherry-pick
-
 ```
 
 ### 1、下载原码
