@@ -15,7 +15,10 @@ source .venv/bin/activate
 scons -u -j$(nproc)
 ```
 
+```
+git cherry-pick
 
+```
 
 ### 1、下载原码
 链接: https://pan.baidu.com/s/1nAmXfgMTmYEtvFvFAtmNIw?pwd=dqq8 
