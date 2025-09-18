@@ -19,6 +19,11 @@ scons -u -j$(nproc)
 git cherry-pick
 ```
 
+```
+git branch -vv #查看当前分支
+git branch -a #查看全部分支
+```
+
 ### 1、下载原码
 链接: https://pan.baidu.com/s/1nAmXfgMTmYEtvFvFAtmNIw?pwd=dqq8 
 ```
