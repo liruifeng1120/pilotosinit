@@ -20,10 +20,6 @@ git cherry-pick
 ```
 
 ```
- deactivate #退出虚拟环境
-```
-
-```
 git branch -vv #查看当前分支
 git branch -a #查看全部分支
 git checkout -b pc36000 origin/pc36000
