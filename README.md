@@ -24,6 +24,11 @@ git branch -vv #查看当前分支
 git branch -a #查看全部分支
 git checkout -b pc36000 origin/pc36000
 ```
+## **现有代码推到新分支**
+```
+git checkout -b pc36000-dev
+git push -u origin pc36000-dev
+```
 
 ### 1、下载原码
 链接: https://pan.baidu.com/s/1nAmXfgMTmYEtvFvFAtmNIw?pwd=dqq8 
