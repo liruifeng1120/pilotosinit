@@ -268,7 +268,10 @@ sudo apt install clinfo darktable
  - 如果安排错驱动一定要把对应厂家OpenCL相关卸载干净，不然会有相互影响导致OP无法正确识别哪个是可用的OpenCL设备
  - 修改CPU或GPU推理类型后要**重新编译代码，重新编译代码，重新编译代码** 
  - 如果无法确认新驱动是否生效可以尝试先**重启**再进行验证
-
+ - 如果需要卸载AMD gpu驱动执行
+```
+sudo apt remove amdgpu-install
+```
 ### 六、安装Openpilot
 从网盘下载的代码已包含了LFS对象，但安装时会执行git lfs pull进行更新，如果有网络问题将会导致安装失败，可以将更新代码注释，如果要更新先解决梯子问题
 文件位置：/data/sunnypilot-pc/tools/op.sh
