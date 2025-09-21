@@ -288,8 +288,10 @@ sudo apt remove amdgpu-install
 ```
 
 ```
+# 克隆项目（git clone -b 分支名 +项目克隆地址）
+git clone -b pc-carrot2-v9 https://github.com/liruifeng1120/ajouatom.git
 # 进入OP目录
-cd openpilot（或sunnypilot、sunnypilot-pc)
+cd ajouatom（或sunnypilot、openpilot)
 # 安装依赖环境
 tools/op.sh setup
 # 进入OP虚拟环境
