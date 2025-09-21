@@ -274,19 +274,7 @@ sudo apt install clinfo darktable
 ```
 sudo apt remove amdgpu-install
 ```
-### 六、安装Openpilot
-从网盘下载的代码已包含了LFS对象，但安装时会执行git lfs pull进行更新，如果有网络问题将会导致安装失败，可以将更新代码注释，如果要更新先解决梯子问题
-文件位置：/data/sunnypilot-pc/tools/op.sh
-```
-# echo "Pulling git lfs files..."
-#  st="$(date +%s)"
-#  if ! git lfs pull; then
-#    echo -e " ↳ [${RED}✗${NC}] Pulling git lfs files failed!"
-#    loge "ERROR_GIT_LFS"
-#    return 1
-#  fi
-```
-
+### 六、安装Openpilot(建议打开梯子操作，12点到早上8点速度较快)
 ```
 # 克隆项目（git clone -b 分支名 +项目克隆地址）
 git clone -b pc-carrot2-v9 https://github.com/liruifeng1120/ajouatom.git
@@ -295,7 +283,7 @@ cd ajouatom（或sunnypilot、openpilot)
 # 安装依赖环境
 tools/op.sh setup
 # 进入OP虚拟环境
-tools/op.sh venv
+source .venv/bin/activate
 # 编译OP
 scons -u -j$(nproc)
 ```
@@ -308,9 +296,9 @@ scons -u -j$(nproc)
 # 进入OP目录
 cd openpilot（或sunnypilot、sunnypilot-pc)
 # 进入OP虚拟环境
-tools/op.sh venv
-# 启动OP,ROAD_CAM指定摄像头,NO_DM驾驶监控开关(注意安全驾驶，关闭驾驶监控仅用测试，正常驾驶请打开驾驶监控功能)
-USE_WEBCAM=1 ROAD_CAM=0 NO_DM=0 system/manager/manager.py
+source .venv/bin/activate
+# 启动OP,ROAD_CAM指定摄像头,NO_DM驾驶监控开关(注意安全驾驶，驾驶监控默认关闭，正常驾驶请打开驾驶监控功能)
+USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
 ```
 参考链接：
 - https://bgithub.xyz/commaai/openpilot/tree/master/tools/webcam
