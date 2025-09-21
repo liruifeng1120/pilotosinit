@@ -35,8 +35,8 @@ git push -u origin pc36000-dev
 ### 1、下载原码
 链接: https://pan.baidu.com/s/1nAmXfgMTmYEtvFvFAtmNIw?pwd=dqq8 
 ```
-Sunnypilot MM-X分支：sunnypilot-pc_src.tar.gz
-Sunnypilot yysnet分支：sunnypilot_yysnet_src.tar.gz
+实习生Sunnypilot地址：https://github.com/mouxangithub/openpilot
+LV carrotpilot地址：https://github.com/liruifeng1120/ajouatom.git
 Openpilot官方版本：openpilot_src.tar.gz
 ```
 将下载的压缩包解释到/data目录下，没有自行创建，如果放置在其他目录，后续操作文件的路径换成相应的路径即可。如果需要最新原码，使用git更新（要解决梯子问题）。
