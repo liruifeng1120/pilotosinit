@@ -37,6 +37,7 @@ git push -u origin pc36000-dev
 ```
 实习生Sunnypilot地址：https://github.com/mouxangithub/openpilot
 LV carrotpilot地址：https://github.com/liruifeng1120/ajouatom.git
+LV sunnypilot地址：https://github.com/liruifeng1120/sunnypilot.git
 Openpilot官方版本：openpilot_src.tar.gz
 ```
 将下载的压缩包解释到/data目录下，没有自行创建，如果放置在其他目录，后续操作文件的路径换成相应的路径即可。如果需要最新原码，使用git更新（要解决梯子问题）。
