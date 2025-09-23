@@ -31,7 +31,43 @@ git checkout -b pc36000 origin/pc36000
 git checkout -b pc36000-dev
 git push -u origin pc36000-dev
 ```
+###如果您使用 ROCm 仓库安装（现代方式）
+```
+# 1. 卸载 ROCm 核心包和 OpenCL 运行时
+sudo apt purge rocm-core rocm-opencl-runtime rocm-opencl-dev rocm-llvm rocm-device-libs
 
+# 2. 移除 ROCm 仓库
+sudo rm /etc/apt/sources.list.d/rocm.list
+sudo rm /etc/apt/sources.list.d/amdgpu.list
+
+# 3. 移除 ROCm 和 AMDGPU 的 GPG 密钥
+sudo rm /etc/apt/trusted.gpg.d/rocm-keyring.gpg
+sudo rm /etc/apt/trusted.gpg.d/amdgpu-keyring.gpg
+
+# 4. 清理系统
+sudo apt update
+sudo apt autoremove --purge
+```
+###3. 如果您使用 apt 安装的 mesa 开源驱动
+```
+# 卸载 Mesa OpenCL 驱动 (ICD)
+sudo apt purge mesa-opencl-icd
+
+# 清理
+sudo apt autoremove --purge
+```
+###1. 如果您使用官方 .deb 包安装
+```
+# 1. 查找已安装的 AMD 驱动包
+dpkg -l | grep -i amd
+
+# 2. 卸载所有相关包（包名会根据版本变化）
+sudo apt purge amdgpu-install amdgpu-pro-install amdgpu-dkms amdgpu-pro-dkms amdgpu-core amdgpu-pro-core amdgpu-lib amdgpu-pro-lib amdgpu-lib32 amdgpu-pro-lib32 amdgpu-pro-lib32 amdgpu-pro-firmware rocm-opencl-runtime rocm-opencl-dev
+
+# 3. 卸载使用 amdgpu-install 脚本安装的驱动
+sudo amdgpu-uninstall # 如果官方安装包提供了卸载脚本
+sudo apt autoremove --purge
+```
 ### 1、下载原码
 链接: https://pan.baidu.com/s/1nAmXfgMTmYEtvFvFAtmNIw?pwd=dqq8 
 ```
