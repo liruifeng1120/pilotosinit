@@ -25,6 +25,7 @@ git cherry-pick
 git branch -vv #查看当前分支
 git branch -a #查看全部分支
 git checkout -b pc36000 origin/pc36000
+sudo apt install obs-studio
 ```
 ## **现有代码推到新分支**
 ```
