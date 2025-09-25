@@ -433,7 +433,7 @@ chmod +x /home/$LOGNAME/.config/autostart/autostart_lauch_pc.sh.desktop
 echo "$LOGNAME ALL=NOPASSWD: ALL" |sudo tee -a /etc/sudoers
 ```
 
-### 在你的系统中，有一个参数叫做"AdjustLaneOffset"（车道偏移调整），这个参数控制着车辆在车道中的位置。根据代码分析：
+### 十三、偏移调整，在你的系统中，有一个参数叫做"AdjustLaneOffset"（车道偏移调整），这个参数控制着车辆在车道中的位置。根据代码分析：
 
 当车辆偏右时，应该增加一个负值的偏移量
 当车辆偏左时，应该增加一个正值的偏移量
@@ -441,7 +441,7 @@ echo "$LOGNAME ALL=NOPASSWD: ALL" |sudo tee -a /etc/sudoers
 以及后续的处理逻辑：
     self.adjustLaneOffset = float(self.params.get_int("AdjustLaneOffset")) * 0.01
     self.adjustCurveOffset = self.adjustLaneOffset #float(self.params.get_int("AdjustCurveOffset")) * 0.01
-    ADJUST_OFFSET_LIMIT = 0.4 #max(self.adjustLaneOffset, self.adjustCurveOffset) 这个值为调整值，当需要负数时需要手动调整。
+    ADJUST_OFFSET_LIMIT = 0.0 #max(self.adjustLaneOffset, self.adjustCurveOffset) 这个值为调整值，当需要负数时需要手动调整。
 这意味着当你需要将车辆向左调整（因为目前偏右）时，你应该设置一个正值的AdjustLaneOffset参数。
 调整方法：
 进入系统设置，找到"AdjustLaneOffset"参数（车道偏移调整）
