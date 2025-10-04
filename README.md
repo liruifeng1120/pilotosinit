@@ -15,6 +15,7 @@ source .venv/bin/activate
 scons -u -j$(nproc)
 ```
 ```
+sudo apt update -y
 deactivate #推出虚拟环境
 ```
 ```
