@@ -272,6 +272,12 @@ Platform #0: AMD Accelerated Parallel Processing
  -- Device #0: gfx90c:xnack+  #Device必须要看到有设备
 # 参考文档:https://amdgpu-install.readthedocs.io/en/latest/
 ```
+
+```
+#首先把install_amd_driver.sh和amdgpu-install_6.4.60404-1_all.deb两个文件下载，放在主文件夹根目录，然后执行以下两行命令。
+chmod +x install_amd_driver.sh
+./install_amd_driver.sh
+```
 - Intel
 ```
 #Gen12以前的CPU只能24.35.30872.22以前的版本
