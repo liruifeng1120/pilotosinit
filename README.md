@@ -20,6 +20,7 @@ deactivate #推出虚拟环境
 ```
 ```
 git cherry-pick
+rm -rf /home/liruifeng/cn-pc
 ```
 
 ```
