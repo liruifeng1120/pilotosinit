@@ -31,6 +31,7 @@ git checkout -b pc36000 origin/pc36000
 git reset --hard origin/master-new-pc-dev  # 完全匹配远程分支状态
 sudo apt install obs-studio
 sudo apt-get update && sudo apt-get install --fix-missing
+git rebase -i HEAD~3
 ```
 ## **现有代码推到新分支**
 ```
