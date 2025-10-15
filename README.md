@@ -27,6 +27,7 @@ rm -rf /home/liruifeng/cn-pc
 git branch -vv #查看当前分支
 git branch -a #查看全部分支
 git checkout -b pc36000 origin/pc36000
+git reset --hard origin/master-new-pc-dev  # 完全匹配远程分支状态
 sudo apt install obs-studio
 sudo apt-get update && sudo apt-get install --fix-missing
 ```
