@@ -11,6 +11,7 @@ USE_WEBCAM=1 ROAD_CAM=0 system/manager/manager.py
 ```
 
 ```
+tools/op.sh setup
 source .venv/bin/activate
 scons -u -j$(nproc)
 ```
