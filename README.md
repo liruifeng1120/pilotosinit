@@ -336,6 +336,8 @@ tools/op.sh setup
 source .venv/bin/activate
 # 编译OP
 scons -u -j$(nproc)
+# 一键安装
+sudo ./run_setup.sh
 ```
 参考链接：
 
