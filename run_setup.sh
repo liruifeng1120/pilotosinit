@@ -11,8 +11,9 @@ sleep 2
 
 # 克隆V9仓库
 echo "2. 克隆V9仓库..."
-git clone -b pc-carrot2-v9 --single-branch https://github.com/liruifeng1120/ajouatom.git V9
+# git clone -b pc-carrot2-v9 --single-branch https://github.com/liruifeng1120/ajouatom.git V9
 # git clone -b master-pc --single-branch https://github.com/dmy8100/sunnypilot.git
+git clone -b master-pc --single-branch https://github.com/liruifeng1120/sunnypilot.git
 sleep 2
 
 # 进入V9目录并执行setup
