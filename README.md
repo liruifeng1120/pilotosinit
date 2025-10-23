@@ -32,6 +32,8 @@ git reset --hard origin/master-new-pc-dev  # 完全匹配远程分支状态
 sudo apt install obs-studio
 sudo apt-get update && sudo apt-get install --fix-missing
 git rebase -i HEAD~3
+# 回放指定路线  
+tools/replay/replay 'a2a0ccea32023010|2023-07-27--13-01-19'
 ```
 ## **现有代码推到新分支**
 ```
