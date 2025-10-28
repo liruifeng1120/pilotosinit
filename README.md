@@ -36,6 +36,7 @@ git rebase -i HEAD~3
 # 回放指定路线  
 tools/replay/replay 'a2a0ccea32023010|2023-07-27--13-01-19'
 gsettings set org.gnome.SessionManager logout-prompt false # 关机等待时间
+gsettings reset org.gnome.SessionManager logout-prompt # 恢复关机等待时间
 ```
 ## **现有代码推到新分支**
 ```
