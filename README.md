@@ -23,7 +23,11 @@ deactivate #推出虚拟环境
 git cherry-pick
 rm -rf /home/liruifeng/cn-pc
 ```
-
+```
+步骤1：更新软件源列表
+sudo apt update
+sudo apt upgrade
+```
 ```
 git branch -vv #查看当前分支
 git branch -a #查看全部分支
