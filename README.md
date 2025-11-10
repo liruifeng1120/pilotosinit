@@ -1,3 +1,9 @@
+# Ubuntu镜像下载
+```
+https://cn.ubuntu.com/download/desktop
+![输入图片说明](image.png)
+```
+
 # OP环境配置
 
 ## **快速配置命令：**
