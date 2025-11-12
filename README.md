@@ -25,6 +25,8 @@ sudo apt update -y
 deactivate #推出虚拟环境
 ```
 ```
+git remote add <name> https://github.com/mouxangithub/openpilot.git
+git fetch --all
 git cherry-pick
 rm -rf /home/liruifeng/cn-pc
 ```
