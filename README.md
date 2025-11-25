@@ -2,6 +2,10 @@
 ```
 https://cn.ubuntu.com/download/desktop
 ```
+# 已用的小主机清单
+```
+R7-8745H R7-7840H​ R5-7640H​ R5-6600H​ R5-6600H​ R7-5800U
+```
 
 # OP环境配置
 
